@@ -2,6 +2,12 @@
 
 All notable changes to the Sonora music player project are documented in this file.
 
+## [1.31.0] - 2026-12-03
+### Changed
+* Chore: Update packages and flutter
+* Merge pull request #24 from yurtemre7/ci/artifact-retention
+* Set short artifact retention
+
 ## [1.30.0] - 2026-11-14
 ### Changed
 * Chore: Update to flutter 3.50.0 and migrate accordingly
