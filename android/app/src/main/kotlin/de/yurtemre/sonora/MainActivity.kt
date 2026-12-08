@@ -7,7 +7,10 @@ import android.media.MediaScannerConnection
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.Environment
+import android.provider.DocumentsContract
 import android.provider.MediaStore
+import android.provider.OpenableColumns
 import androidx.core.view.WindowCompat
 import com.ryanheise.audioservice.AudioServiceActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -255,6 +258,14 @@ class MainActivity : AudioServiceActivity() {
                     }
                     val opened = openFileFolder(filePath)
                     result.success(opened)
+                }
+                "resolveTreeUri" -> {
+                    val uriString = call.argument<String>("uri")
+                    if (uriString == null) {
+                        result.success(null)
+                        return@setMethodCallHandler
+                    }
+                    result.success(resolveTreeUri(uriString))
                 }
                 "getDynamicWallpaperColor" -> {
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -890,6 +901,53 @@ class MainActivity : AudioServiceActivity() {
         cacheArtDir.listFiles()?.forEach { file ->
             val id = pattern.find(file.name)?.groupValues?.get(1)?.toLongOrNull()
             if (id != null && id !in liveAlbumIds) file.delete()
+        }
+    }
+
+    private fun resolveTreeUri(uriString: String): String? {
+        return try {
+            val treeUri = Uri.parse(uriString)
+            val docId = DocumentsContract.getTreeDocumentId(treeUri)
+            if (treeUri.authority == "com.android.providers.downloads.documents") {
+                val downloadsPath =
+                    Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS).path
+                return when {
+                    docId == "downloads" -> downloadsPath
+                    docId.startsWith("raw:") -> docId.removePrefix("raw:")
+                    docId.matches("^ms[df]:.*".toRegex()) -> {
+                        val docUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
+                        val name = contentResolver.query(
+                            docUri,
+                            arrayOf(OpenableColumns.DISPLAY_NAME),
+                            null,
+                            null,
+                            null
+                        )?.use { cursor ->
+                            if (cursor.moveToFirst()) cursor.getString(0) else null
+                        }
+                        if (!name.isNullOrEmpty()) "$downloadsPath/$name" else null
+                    }
+                    else -> null
+                }
+            }
+
+            val externalRoot = Environment.getExternalStorageDirectory().path.trimEnd('/')
+            val parts = docId.split(":", limit = 2)
+            if (parts.size == 2) {
+                val volumeId = parts[0]
+                val relativePath = parts[1].trimStart('/').trimEnd('/')
+                val base = if (volumeId.equals("primary", ignoreCase = true)) {
+                    externalRoot
+                } else {
+                    "/storage/$volumeId"
+                }
+                if (relativePath.isEmpty()) base else "$base/$relativePath"
+            } else {
+                val relativePath = docId.trimStart('/').trimEnd('/')
+                if (relativePath.isEmpty()) externalRoot else "$externalRoot/$relativePath"
+            }
+        } catch (_: Exception) {
+            null
         }
     }
 
