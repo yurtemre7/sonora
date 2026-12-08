@@ -2,11 +2,10 @@
 
 All notable changes to the Sonora music player project are documented in this file.
 
-## [Unreleased]
-### Fixed
-* Replace deprecated `FilePicker.getDirectoryPath()` with `FilePicker.pickDirectory()`
+## [1.32.0] - 2026-12-08
 ### Changed
-* Chore: Update packages and Flutter to 3.50.2
+* Merge pull request #25 from yurtemre7/chore/flutter-3.50.2-and-deps
+* Chore: Update Flutter to 3.50.2, upgrade packages, and replace getDirectoryPath
 
 ## [1.31.0] - 2026-12-03
 ### Changed
