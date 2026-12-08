@@ -1,7 +1,5 @@
 import 'dart:async';
-import 'dart:io';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -514,10 +512,12 @@ class _SonoraAppState extends State<SonoraApp> {
 
   Future<void> _configureScanFolder() async {
     var scanner = MusicScanner();
-    // iOS cannot read outside its sandbox, so music is added to the app folder.
-    var folderPath = Platform.isIOS
-        ? await scanner.pickAudioFilesIntoLibrary()
-        : await FilePicker.getDirectoryPath();
+    String? folderPath;
+    try {
+      folderPath = await scanner.pickScanFolder();
+    } catch (_) {
+      return;
+    }
     if (folderPath != null) {
       await scanner.setScanFolder(folderPath);
 

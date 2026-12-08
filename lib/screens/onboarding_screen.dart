@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:sonora/services/music_scanner.dart';
@@ -86,9 +85,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Future<void> _pickFolder() async {
     try {
-      var folderPath = Platform.isIOS
-          ? await MusicScanner().pickAudioFilesIntoLibrary()
-          : await FilePicker.getDirectoryPath();
+      var folderPath = await MusicScanner().pickScanFolder();
       if (folderPath != null && mounted) {
         setState(() {
           _selectedFolder = folderPath;

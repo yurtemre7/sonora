@@ -233,4 +233,46 @@ void main() {
       },
     );
   });
+
+  group('ScannerImport.resolvePickedDirectoryUri', () {
+    const channel = MethodChannel('de.yurtemre.sonora/mediastore');
+
+    tearDown(() {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, null);
+    });
+
+    test('converts file:// URIs to local file paths', () async {
+      var uri = Uri.file(musicDir.path);
+      var resolved = await ScannerImport.resolvePickedDirectoryUri(uri);
+      expect(resolved, equals(musicDir.path));
+    });
+
+    test('resolves Android content:// tree URIs via mediastore channel', () async {
+      String? receivedUri;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(channel, (call) async {
+            if (call.method == 'resolveTreeUri') {
+              var args = call.arguments as Map<Object?, Object?>;
+              receivedUri = args['uri'] as String?;
+              return '/storage/emulated/0/Music';
+            }
+            return null;
+          });
+
+      var treeUri = Uri.parse(
+        'content://com.android.externalstorage.documents/tree/primary%3AMusic',
+      );
+      var resolved = await ScannerImport.resolvePickedDirectoryUri(treeUri);
+      expect(receivedUri, equals(treeUri.toString()));
+      expect(resolved, equals('/storage/emulated/0/Music'));
+    });
+
+    test('returns null for unsupported URI schemes', () async {
+      var resolved = await ScannerImport.resolvePickedDirectoryUri(
+        Uri.parse('https://example.com/music'),
+      );
+      expect(resolved, isNull);
+    });
+  });
 }
