@@ -10,7 +10,7 @@ environment:
 dependencies:
   animations: ^3.0.0
   audio_service: ^0.18.19
-  audio_service_win: ^0.1.0
+  audio_service_win: ^0.1.1
   audio_session: ^0.2.4
   audio_tags_lofty: ^0.0.9
   cupertino_icons: ^2.0.0
@@ -20,7 +20,7 @@ dependencies:
   flutter_local_notifications: ^23.2.0
   flutter_localizations:
     sdk: flutter
-  flutter_markdown_plus: ^1.1.0
+  flutter_markdown_plus: ^2.0.2
   go_router: ^18.2.1
   http: ^1.7.0
   intl: ^0.20.3
