@@ -2,6 +2,14 @@
 
 All notable changes to the Sonora music player project are documented in this file.
 
+## [1.32.1] - 2026-12-29
+### Changed
+* Chore: Update packages
+* Chore: Format .fvmrc file
+* Chore: Refresh lockfile with flutter 3.50.4 (#27)
+* Chore: Update dependencies (#26)
+* Chore: Use flutter 3.50.3
+
 ## [1.32.0] - 2026-12-08
 ### Changed
 * Merge pull request #25 from yurtemre7/chore/flutter-3.50.2-and-deps
