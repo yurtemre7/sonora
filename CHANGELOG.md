@@ -1,10 +1,15 @@
 # Changelog
 
+> [!WARNING]
+> **Deprecated — Not in Active Development:** This Flutter version of Sonora is no longer in active development. Please switch to its Kotlin Multiplatform successor, **[Sonora KMP](https://github.com/yurtemre7/SonoraKMP)**, for ongoing updates and new features.
+
 All notable changes to the Sonora music player project are documented in this file.
 
-## [Unreleased]
+## [1.33.0] - 2026-12-31
 ### Added
 * Add Sonora KMP migration prompt on startup and spotlight card in Settings with in-app APK install and one-tap uninstall
+### Changed
+* Mark Sonora (Flutter) as deprecated in favor of [Sonora KMP](https://github.com/yurtemre7/SonoraKMP) in README and changelog
 
 ## [1.32.1] - 2026-12-29
 ### Changed

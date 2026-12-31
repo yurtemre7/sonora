@@ -1,5 +1,8 @@
 # Sonora
 
+> [!WARNING]
+> **非推奨 — 開発終了のお知らせ:** 今後の積極的な開発は、Kotlin Multiplatform で刷新された後継アプリ **[Sonora KMP](https://github.com/yurtemre7/SonoraKMP)** に移行しました。音楽ライブラリや基本機能はそのままで、より直感的な新しい UI と多数の新機能を備えています。今後のアップデートは **[yurtemre7/SonoraKMP](https://github.com/yurtemre7/SonoraKMP)** をご利用ください。
+
 [![🚀 Flutter Release Build](https://github.com/yurtemre7/sonora/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/yurtemre7/sonora/actions/workflows/release.yml)
 
 _🌐 他の言語で読む: [English](README.md)_

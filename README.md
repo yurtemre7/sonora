@@ -1,5 +1,8 @@
 # Sonora
 
+> [!WARNING]
+> **Deprecated — Not in Active Development:** Active development has moved to **[Sonora KMP](https://github.com/yurtemre7/SonoraKMP)**, the Kotlin Multiplatform successor to Sonora. Your music and core functionality stay the same, with a refreshed, more intuitive UI and new features. Please switch to **[yurtemre7/SonoraKMP](https://github.com/yurtemre7/SonoraKMP)** for future updates.
+
 [![🚀 Flutter Release Build](https://github.com/yurtemre7/sonora/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/yurtemre7/sonora/actions/workflows/release.yml)
 
 _🌐 Read this in: [日本語](README_JP.md)_
