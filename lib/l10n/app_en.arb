@@ -737,5 +737,33 @@
   },
   "endTimer": "End timer",
   "addMusic": "Add music",
-  "addMusicHint": "Add songs with the button below, or copy them into Sonora's folder in the Files app (On My iPhone > Sonora > Music)."
+  "addMusicHint": "Add songs with the button below, or copy them into Sonora's folder in the Files app (On My iPhone > Sonora > Music).",
+  "kmpMigrationBadge": "New successor",
+  "kmpMigrationTitle": "Meet Sonora KMP",
+  "kmpMigrationSubtitle": "Active development has moved to Sonora KMP, rebuilt with Kotlin Multiplatform.",
+  "kmpMigrationBody": "Your music stays right where it is, and everything you love works the same way — now with a refreshed, more intuitive UI and lots of new features. You'll feel right at home.",
+  "kmpMigrationKeepBothNote": "You can keep both apps installed, though they currently share the same icon. To avoid confusion, you can uninstall this older Sonora app once Sonora KMP is set up.",
+  "kmpMigrationInstalledTitle": "Sonora KMP is installed!",
+  "kmpMigrationInstalledBody": "You're ready to switch. Since both apps currently share the same icon, you can uninstall this older Sonora app now to avoid confusion — your music files will not be touched.",
+  "kmpMigrationInstallButton": "Install Sonora KMP",
+  "kmpMigrationGetOnGithub": "Get on GitHub",
+  "kmpMigrationViewOnGithub": "View on GitHub",
+  "kmpMigrationOpenKmp": "Open Sonora KMP",
+  "kmpMigrationUninstallOld": "Uninstall old Sonora",
+  "kmpMigrationNotNow": "Not now",
+  "kmpMigrationHideFor30Days": "Hide for 30 days",
+  "kmpMigrationFetchingRelease": "Finding latest release...",
+  "kmpMigrationDownloading": "Downloading Sonora KMP... {percent}%",
+  "@kmpMigrationDownloading": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "kmpMigrationOpeningInstaller": "Opening installer...",
+  "kmpMigrationInstallError": "Could not download automatically. You can install Sonora KMP from GitHub instead.",
+  "kmpMigrationSettingsTitle": "Switch to Sonora KMP",
+  "kmpMigrationSettingsSubtitle": "Active development has moved to the new Kotlin Multiplatform app — same music, familiar experience, more features.",
+  "kmpMigrationSettingsInstalledSubtitle": "Sonora KMP is installed on your device. Open it or remove this older version to avoid duplicate icons."
 }

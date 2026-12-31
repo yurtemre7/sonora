@@ -108,5 +108,35 @@ void main() {
       );
       expect(find.text('DEV'), findsOneWidget);
     });
+
+    test(
+      'isPackageInstalled, launchApp, and uninstallSelf invoke volume channel',
+      () async {
+        var calls = <(String, Object?)>[];
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(
+              const MethodChannel('de.yurtemre.sonora/volume'),
+              (MethodCall methodCall) async {
+                calls.add((methodCall.method, methodCall.arguments));
+                return true;
+              },
+            );
+
+        expect(
+          await NativeBridge.isPackageInstalled('de.yurtemre.sonorakmp'),
+          isTrue,
+        );
+        expect(await NativeBridge.isPackageInstalled(''), isFalse);
+        expect(await NativeBridge.launchApp('de.yurtemre.sonorakmp'), isTrue);
+        expect(await NativeBridge.launchApp(''), isFalse);
+        expect(await NativeBridge.uninstallSelf(), isTrue);
+
+        expect(calls.map((c) => c.$1).toList(), [
+          'isPackageInstalled',
+          'launchApp',
+          'uninstallSelf',
+        ]);
+      },
+    );
   });
 }

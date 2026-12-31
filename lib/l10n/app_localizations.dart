@@ -2668,6 +2668,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add songs with the button below, or copy them into Sonora\'s folder in the Files app (On My iPhone > Sonora > Music).'**
   String get addMusicHint;
+
+  /// No description provided for @kmpMigrationBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'New successor'**
+  String get kmpMigrationBadge;
+
+  /// No description provided for @kmpMigrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet Sonora KMP'**
+  String get kmpMigrationTitle;
+
+  /// No description provided for @kmpMigrationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Active development has moved to Sonora KMP, rebuilt with Kotlin Multiplatform.'**
+  String get kmpMigrationSubtitle;
+
+  /// No description provided for @kmpMigrationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your music stays right where it is, and everything you love works the same way — now with a refreshed, more intuitive UI and lots of new features. You\'ll feel right at home.'**
+  String get kmpMigrationBody;
+
+  /// No description provided for @kmpMigrationKeepBothNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep both apps installed, though they currently share the same icon. To avoid confusion, you can uninstall this older Sonora app once Sonora KMP is set up.'**
+  String get kmpMigrationKeepBothNote;
+
+  /// No description provided for @kmpMigrationInstalledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sonora KMP is installed!'**
+  String get kmpMigrationInstalledTitle;
+
+  /// No description provided for @kmpMigrationInstalledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re ready to switch. Since both apps currently share the same icon, you can uninstall this older Sonora app now to avoid confusion — your music files will not be touched.'**
+  String get kmpMigrationInstalledBody;
+
+  /// No description provided for @kmpMigrationInstallButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Install Sonora KMP'**
+  String get kmpMigrationInstallButton;
+
+  /// No description provided for @kmpMigrationGetOnGithub.
+  ///
+  /// In en, this message translates to:
+  /// **'Get on GitHub'**
+  String get kmpMigrationGetOnGithub;
+
+  /// No description provided for @kmpMigrationViewOnGithub.
+  ///
+  /// In en, this message translates to:
+  /// **'View on GitHub'**
+  String get kmpMigrationViewOnGithub;
+
+  /// No description provided for @kmpMigrationOpenKmp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Sonora KMP'**
+  String get kmpMigrationOpenKmp;
+
+  /// No description provided for @kmpMigrationUninstallOld.
+  ///
+  /// In en, this message translates to:
+  /// **'Uninstall old Sonora'**
+  String get kmpMigrationUninstallOld;
+
+  /// No description provided for @kmpMigrationNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get kmpMigrationNotNow;
+
+  /// No description provided for @kmpMigrationHideFor30Days.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide for 30 days'**
+  String get kmpMigrationHideFor30Days;
+
+  /// No description provided for @kmpMigrationFetchingRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding latest release...'**
+  String get kmpMigrationFetchingRelease;
+
+  /// No description provided for @kmpMigrationDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading Sonora KMP... {percent}%'**
+  String kmpMigrationDownloading(int percent);
+
+  /// No description provided for @kmpMigrationOpeningInstaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening installer...'**
+  String get kmpMigrationOpeningInstaller;
+
+  /// No description provided for @kmpMigrationInstallError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not download automatically. You can install Sonora KMP from GitHub instead.'**
+  String get kmpMigrationInstallError;
+
+  /// No description provided for @kmpMigrationSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to Sonora KMP'**
+  String get kmpMigrationSettingsTitle;
+
+  /// No description provided for @kmpMigrationSettingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Active development has moved to the new Kotlin Multiplatform app — same music, familiar experience, more features.'**
+  String get kmpMigrationSettingsSubtitle;
+
+  /// No description provided for @kmpMigrationSettingsInstalledSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sonora KMP is installed on your device. Open it or remove this older version to avoid duplicate icons.'**
+  String get kmpMigrationSettingsInstalledSubtitle;
 }
 
 class _AppLocalizationsDelegate

@@ -1411,4 +1411,76 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get addMusicHint =>
       '下のボタンで曲を追加するか、「ファイル」アプリの「このiPhone内 > Sonora > Music」にコピーしてください。';
+
+  @override
+  String get kmpMigrationBadge => '新しい後継アプリ';
+
+  @override
+  String get kmpMigrationTitle => 'Sonora KMP が登場';
+
+  @override
+  String get kmpMigrationSubtitle =>
+      '今後の開発は Kotlin Multiplatform で刷新された Sonora KMP に移行しました。';
+
+  @override
+  String get kmpMigrationBody =>
+      '音楽ライブラリはそのままで、使い慣れた機能も変わりません。より直感的な新しいUIと多くの新機能を備え、これまで通り安心してお使いいただけます。';
+
+  @override
+  String get kmpMigrationKeepBothNote =>
+      '両方のアプリを残すこともできますが、現在は同じアイコンが使われています。混乱を避けるため、Sonora KMP の準備ができたら古い Sonora をアンインストールすることをおすすめします。';
+
+  @override
+  String get kmpMigrationInstalledTitle => 'Sonora KMP をインストールしました！';
+
+  @override
+  String get kmpMigrationInstalledBody =>
+      '移行の準備が整いました。現在は両方のアプリで同じアイコンが使われているため、混乱を避けるには古い Sonora をアンインストールしてください。音楽ファイルは削除されません。';
+
+  @override
+  String get kmpMigrationInstallButton => 'Sonora KMP をインストール';
+
+  @override
+  String get kmpMigrationGetOnGithub => 'GitHub で入手';
+
+  @override
+  String get kmpMigrationViewOnGithub => 'GitHub で見る';
+
+  @override
+  String get kmpMigrationOpenKmp => 'Sonora KMP を開く';
+
+  @override
+  String get kmpMigrationUninstallOld => '古い Sonora をアンインストール';
+
+  @override
+  String get kmpMigrationNotNow => 'あとで';
+
+  @override
+  String get kmpMigrationHideFor30Days => '30日間非表示にする';
+
+  @override
+  String get kmpMigrationFetchingRelease => '最新リリースを確認中...';
+
+  @override
+  String kmpMigrationDownloading(int percent) {
+    return 'Sonora KMP をダウンロード中... $percent%';
+  }
+
+  @override
+  String get kmpMigrationOpeningInstaller => 'インストーラーを起動中...';
+
+  @override
+  String get kmpMigrationInstallError =>
+      '自動ダウンロードできませんでした。GitHub から Sonora KMP をインストールしてください。';
+
+  @override
+  String get kmpMigrationSettingsTitle => 'Sonora KMP に移行する';
+
+  @override
+  String get kmpMigrationSettingsSubtitle =>
+      '開発は新しい Kotlin Multiplatform 版に移行しました。音楽はそのままで、より多くの機能が使えます。';
+
+  @override
+  String get kmpMigrationSettingsInstalledSubtitle =>
+      'Sonora KMP はインストール済みです。起動するか、アイコンの重複を避けるため古いバージョンをアンインストールしてください。';
 }

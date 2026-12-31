@@ -123,6 +123,60 @@ class MainActivity : AudioServiceActivity() {
                         result.success(false)
                     }
                 }
+                "isPackageInstalled" -> {
+                    val targetPackage = call.argument<String>("packageName")
+                    if (targetPackage.isNullOrBlank()) {
+                        result.success(false)
+                        return@setMethodCallHandler
+                    }
+                    try {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            packageManager.getPackageInfo(
+                                targetPackage,
+                                android.content.pm.PackageManager.PackageInfoFlags.of(0),
+                            )
+                        } else {
+                            @Suppress("DEPRECATION")
+                            packageManager.getPackageInfo(targetPackage, 0)
+                        }
+                        result.success(true)
+                    } catch (_: Exception) {
+                        result.success(false)
+                    }
+                }
+                "launchApp" -> {
+                    val targetPackage = call.argument<String>("packageName")
+                    if (targetPackage.isNullOrBlank()) {
+                        result.success(false)
+                        return@setMethodCallHandler
+                    }
+                    try {
+                        val intent = packageManager.getLaunchIntentForPackage(targetPackage)
+                        if (intent == null) {
+                            result.success(false)
+                            return@setMethodCallHandler
+                        }
+                        intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                        startActivity(intent)
+                        result.success(true)
+                    } catch (_: Exception) {
+                        result.success(false)
+                    }
+                }
+                "uninstallSelf" -> {
+                    try {
+                        val intent = android.content.Intent(
+                            android.content.Intent.ACTION_DELETE,
+                            Uri.parse("package:$packageName"),
+                        ).apply {
+                            flags = android.content.Intent.FLAG_ACTIVITY_NEW_TASK
+                        }
+                        startActivity(intent)
+                        result.success(true)
+                    } catch (_: Exception) {
+                        result.success(false)
+                    }
+                }
                 "getPackageInfo" -> {
                     try {
                         val pInfo = packageManager.getPackageInfo(packageName, 0)

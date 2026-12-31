@@ -12,6 +12,7 @@ import 'package:sonora/models/song_activity.dart';
 import 'package:sonora/providers/player_provider.dart';
 import 'package:sonora/providers/settings_provider.dart';
 import 'package:sonora/routing/app_navigation.dart';
+import 'package:sonora/services/kmp_migration_service.dart';
 import 'package:sonora/services/library_search_index.dart';
 import 'package:sonora/services/native_bridge.dart';
 import 'package:sonora/services/update_service.dart';
@@ -26,6 +27,7 @@ import 'package:sonora/widgets/home/playlists_tab.dart';
 import 'package:sonora/widgets/home/songs_tab.dart';
 import 'package:sonora/widgets/home/sort_bottom_sheet.dart';
 import 'package:sonora/widgets/home/sync_prompt_banner.dart';
+import 'package:sonora/widgets/kmp_migration_dialog.dart';
 import 'package:sonora/widgets/multi_select_action_bar.dart';
 import 'package:sonora/widgets/update_dialog.dart';
 
@@ -47,6 +49,7 @@ class HomeScreen extends StatefulWidget {
     required this.showSyncPrompt,
     required this.onResyncNow,
     required this.onPostponeSync,
+    this.enableStartupPrompts,
   });
 
   final PlayerProvider playerProvider;
@@ -68,6 +71,7 @@ class HomeScreen extends StatefulWidget {
   final bool showSyncPrompt;
   final Future<void> Function() onResyncNow;
   final Future<void> Function() onPostponeSync;
+  final bool? enableStartupPrompts;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -143,7 +147,7 @@ class _HomeScreenState extends State<HomeScreen>
     _rebuildSearchIndex();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _checkUpdateAutomatically();
+      _runStartupPrompts();
     });
   }
 
@@ -202,6 +206,40 @@ class _HomeScreenState extends State<HomeScreen>
       albums: _getAlbums(),
       artists: _getArtists(),
     );
+  }
+
+  Future<void> _runStartupPrompts() async {
+    var enabled =
+        widget.enableStartupPrompts ??
+        !Platform.environment.containsKey('FLUTTER_TEST');
+    if (!enabled) return;
+
+    var shownMigration = await _maybeShowKmpMigrationDialog();
+    if (!shownMigration) {
+      await _checkUpdateAutomatically();
+    }
+  }
+
+  Future<bool> _maybeShowKmpMigrationDialog() async {
+    var shouldShow = await KmpMigrationService.shouldShowStartupDialog();
+    if (!shouldShow || !mounted) return false;
+
+    var canSnooze = await KmpMigrationService.canSnoozeFor30Days();
+    var isInstalled = await KmpMigrationService.isKmpInstalled();
+    if (!mounted) return false;
+
+    var result = await KmpMigrationDialog.show(
+      context,
+      canSnooze: canSnooze,
+      initiallyInstalled: isInstalled,
+    );
+
+    if (result == KmpMigrationDialogResult.snoozed) {
+      await KmpMigrationService.snoozeFor30Days();
+    } else {
+      await KmpMigrationService.recordDismiss();
+    }
+    return true;
   }
 
   Future<void> _checkUpdateAutomatically() async {

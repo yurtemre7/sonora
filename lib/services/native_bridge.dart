@@ -45,6 +45,43 @@ class NativeBridge {
     }
   }
 
+  /// Checks whether another Android application package is installed.
+  static Future<bool> isPackageInstalled(String packageName) async {
+    if (packageName.isEmpty) return false;
+    try {
+      var installed = await _volumeChannel.invokeMethod<bool>(
+        'isPackageInstalled',
+        {'packageName': packageName},
+      );
+      return installed ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Launches another installed Android application by its package name.
+  static Future<bool> launchApp(String packageName) async {
+    if (packageName.isEmpty) return false;
+    try {
+      var launched = await _volumeChannel.invokeMethod<bool>('launchApp', {
+        'packageName': packageName,
+      });
+      return launched ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Opens the Android system uninstall confirmation dialog for this app.
+  static Future<bool> uninstallSelf() async {
+    try {
+      var started = await _volumeChannel.invokeMethod<bool>('uninstallSelf');
+      return started ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
   /// Retrieves application metadata (version name, build number, package name).
   static Future<AppPackageInfo> getPackageInfo() async {
     if (_cachedPackageInfo != null) return _cachedPackageInfo!;
