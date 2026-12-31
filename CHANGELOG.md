@@ -2,6 +2,10 @@
 
 All notable changes to the Sonora music player project are documented in this file.
 
+## [Unreleased]
+### Added
+* Add Sonora KMP migration prompt on startup and spotlight card in Settings with in-app APK install and one-tap uninstall
+
 ## [1.32.1] - 2026-12-29
 ### Changed
 * Chore: Update packages

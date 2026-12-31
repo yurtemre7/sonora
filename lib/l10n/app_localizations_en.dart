@@ -1497,4 +1497,76 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get addMusicHint =>
       'Add songs with the button below, or copy them into Sonora\'s folder in the Files app (On My iPhone > Sonora > Music).';
+
+  @override
+  String get kmpMigrationBadge => 'New successor';
+
+  @override
+  String get kmpMigrationTitle => 'Meet Sonora KMP';
+
+  @override
+  String get kmpMigrationSubtitle =>
+      'Active development has moved to Sonora KMP, rebuilt with Kotlin Multiplatform.';
+
+  @override
+  String get kmpMigrationBody =>
+      'Your music stays right where it is, and everything you love works the same way — now with a refreshed, more intuitive UI and lots of new features. You\'ll feel right at home.';
+
+  @override
+  String get kmpMigrationKeepBothNote =>
+      'You can keep both apps installed, though they currently share the same icon. To avoid confusion, you can uninstall this older Sonora app once Sonora KMP is set up.';
+
+  @override
+  String get kmpMigrationInstalledTitle => 'Sonora KMP is installed!';
+
+  @override
+  String get kmpMigrationInstalledBody =>
+      'You\'re ready to switch. Since both apps currently share the same icon, you can uninstall this older Sonora app now to avoid confusion — your music files will not be touched.';
+
+  @override
+  String get kmpMigrationInstallButton => 'Install Sonora KMP';
+
+  @override
+  String get kmpMigrationGetOnGithub => 'Get on GitHub';
+
+  @override
+  String get kmpMigrationViewOnGithub => 'View on GitHub';
+
+  @override
+  String get kmpMigrationOpenKmp => 'Open Sonora KMP';
+
+  @override
+  String get kmpMigrationUninstallOld => 'Uninstall old Sonora';
+
+  @override
+  String get kmpMigrationNotNow => 'Not now';
+
+  @override
+  String get kmpMigrationHideFor30Days => 'Hide for 30 days';
+
+  @override
+  String get kmpMigrationFetchingRelease => 'Finding latest release...';
+
+  @override
+  String kmpMigrationDownloading(int percent) {
+    return 'Downloading Sonora KMP... $percent%';
+  }
+
+  @override
+  String get kmpMigrationOpeningInstaller => 'Opening installer...';
+
+  @override
+  String get kmpMigrationInstallError =>
+      'Could not download automatically. You can install Sonora KMP from GitHub instead.';
+
+  @override
+  String get kmpMigrationSettingsTitle => 'Switch to Sonora KMP';
+
+  @override
+  String get kmpMigrationSettingsSubtitle =>
+      'Active development has moved to the new Kotlin Multiplatform app — same music, familiar experience, more features.';
+
+  @override
+  String get kmpMigrationSettingsInstalledSubtitle =>
+      'Sonora KMP is installed on your device. Open it or remove this older version to avoid duplicate icons.';
 }

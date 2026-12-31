@@ -16,6 +16,7 @@
 
     <!-- APK In-App Updates -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
     <application
         android:label="${appName}"
@@ -110,6 +111,9 @@
     </application>
 
     <queries>
+        <!-- Sonora KMP successor app visibility -->
+        <package android:name="de.yurtemre.sonorakmp" />
+
         <!-- Package visibility for common Android file managers -->
         <package android:name="com.google.android.apps.nbu.files" />
         <package android:name="com.google.android.documentsui" />

@@ -13,6 +13,7 @@ import 'package:sonora/routing/app_navigation.dart';
 import 'package:sonora/routing/app_routes.dart';
 import 'package:sonora/screens/settings/debug_caches_screen.dart';
 import 'package:sonora/utils/l10n_extension.dart';
+import 'package:sonora/widgets/kmp_migration_settings_card.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -82,6 +83,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         children: [
           const SizedBox(height: 8),
+
+          // ── Sonora KMP Successor ──────────────────────────────────────
+          const KmpMigrationSettingsCard(),
 
           // ── Library Sync ──────────────────────────────────────────────
           Padding(
